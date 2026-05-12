@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Violão Master - Portal de Cursos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #ddd;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .module-header {
+            padding: 30px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .modulo-basico .module-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .modulo-intermediario .module-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .modulo-avancado .module-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .module-content {
+            padding: 20px;
+        }
+
+        .module-info {
+            margin-bottom: 15px;
+        }
+
+        .module-info p {
+            margin: 8px 0;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .lesson-list {
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .lesson-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .lesson-item:hover {
+            background: #e8e8e8;
+        }
+
+        .modulo-intermediario .lesson-item {
+            border-left-color: #f5576c;
+        }
+
+        .modulo-avancado .lesson-item {
+            border-left-color: #00f2fe;
+        }
+
+        .module-footer {
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .price-tag {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .modulo-intermediario .price-tag,
+        .modulo-avancado .price-tag {
+            color: #f5576c;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .lesson-detail {
+            margin: 20px 0;
+        }
+
+        .lesson-detail h3 {
+            color: #667eea;
+            margin: 15px 0 10px 0;
+        }
+
+        .lesson-detail p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .audio-player {
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        audio {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .status-gratis {
+            background: #4ade80;
+            color: white;
+        }
+
+        .status-pago {
+            background: #f5576c;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .hero h2 {
+                font-size: 1.5em;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎸 Violão Master</h1>
+        <p>Portal Completo de Cursos de Violão - Aprenda do Zero ao Avançado</p>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Bem-vindo ao Violão Master!</h2>
+            <p>
+                Aprenda violão do zero ao avançado com nossos cursos estruturados e progressivos.
+                Explore os módulos abaixo, visualize todas as aulas, acesse os roteiros e áudios.
+            </p>
+            <p style="color: #4ade80; font-weight: bold;">✅ Site permanente - Funciona 24/7</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Aulas Completas</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Módulos</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">120+</div>
+                <div class="stat-label">Minutos de Conteúdo</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Prático</div>
+            </div>
+        </div>
+
+        <div class="modules-grid">
+            <!-- MÓDULO BÁSICO -->
+            <div class="module-card modulo-basico">
+                <div class="module-header">📚 MÓDULO BÁSICO</div>
+                <div class="module-content">
+                    <div class="module-info">
+                        <span class="status-badge status-gratis">GRÁTIS</span>
+                        <p><strong>Duração:</strong> 18 minutos</p>
+                        <p><strong>Aulas:</strong> 3</p>
+                    </div>
+                    <div class="lesson-list">
+                        <div class="lesson-item" onclick="openLesson('basico', 1)">
+                            ✓ Aula 1: O que é Música? (5 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('basico', 2)">
+                            ✓ Aula 2: Introdução às Notas Musicais (7 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('basico', 3)">
+                            ✓ Aula 3: O que são Cifras e Como Ler (6 min)
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <button class="btn btn-primary" onclick="openModule('basico')">Acessar Módulo</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÓDULO INTERMEDIÁRIO -->
+            <div class="module-card modulo-intermediario">
+                <div class="module-header">🎯 MÓDULO INTERMEDIÁRIO</div>
+                <div class="module-content">
+                    <div class="module-info">
+                        <span class="status-badge status-pago">R$ 29,90</span>
+                        <p><strong>Duração:</strong> 50 minutos</p>
+                        <p><strong>Aulas:</strong> 6</p>
+                    </div>
+                    <div class="lesson-list">
+                        <div class="lesson-item" onclick="openLesson('intermediario', 4)">
+                            ✓ Aula 4: Relativas - Maior e Menor (8 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('intermediario', 5)">
+                            ✓ Aula 5: Progressões de Acordes (8 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('intermediario', 6)">
+                            ✓ Aula 6: Campo Harmônico Básico (7 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('intermediario', 7)">
+                            ✓ Aula 7: Dedilhados Elaborados (9 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('intermediario', 8)">
+                            ✓ Aula 8: Batidas Variadas (9 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('intermediario', 9)">
+                            ✓ Aula 9: Introdução a Solos (10 min)
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <button class="btn btn-primary" onclick="openModule('intermediario')">Acessar Módulo</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÓDULO AVANÇADO -->
+            <div class="module-card modulo-avancado">
+                <div class="module-header">⭐ MÓDULO AVANÇADO</div>
+                <div class="module-content">
+                    <div class="module-info">
+                        <span class="status-badge status-pago">R$ 29,90</span>
+                        <p><strong>Duração:</strong> 52 minutos</p>
+                        <p><strong>Aulas:</strong> 6</p>
+                    </div>
+                    <div class="lesson-list">
+                        <div class="lesson-item" onclick="openLesson('avancado', 10)">
+                            ✓ Aula 10: Escalas (10 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('avancado', 11)">
+                            ✓ Aula 11: Harmonia Avançada (9 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('avancado', 12)">
+                            ✓ Aula 12: Técnicas Especiais (10 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('avancado', 13)">
+                            ✓ Aula 13: Improvisação (9 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('avancado', 14)">
+                            ✓ Aula 14: Criação de Solos (8 min)
+                        </div>
+                        <div class="lesson-item" onclick="openLesson('avancado', 15)">
+                            ✓ Aula 15: Performance e Expressão (6 min)
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <button class="btn btn-primary" onclick="openModule('avancado')">Acessar Módulo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE AULA -->
+    <div id="lessonModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLessonModal()">&times;</span>
+            <div id="lessonContent"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Violão Master. Todos os direitos reservados.</p>
+        <p>Portal de Cursos | Desenvolvido com ❤️ para Guitarristas</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">🌐 Site permanente hospedado no GitHub Pages</p>
+    </footer>
+
+    <script>
+        const lessons = {
+            basico: {
+                1: {
+                    title: "Aula 1: O que é Música?",
+                    duration: "5 minutos",
+                    description: "Entender os conceitos básicos de música: ritmo, melodia e harmonia.",
+                    content: "Nesta aula, você aprenderá os três elementos fundamentais da música: ritmo (a batida), melodia (a sequência de notas) e harmonia (múltiplas notas tocadas simultaneamente). Estes conceitos são a base para tudo que você aprenderá no violão.",
+                    hasAudio: true
+                },
+                2: {
+                    title: "Aula 2: Introdução às Notas Musicais",
+                    duration: "7 minutos",
+                    description: "Aprender as 7 notas musicais e sua localização no violão.",
+                    content: "As sete notas musicais são: Dó, Ré, Mi, Fá, Sol, Lá, Si. Nesta aula, você aprenderá onde encontrar cada nota no violão e como tocá-las nas diferentes cordas.",
+                    hasAudio: true
+                },
+                3: {
+                    title: "Aula 3: O que são Cifras e Como Ler",
+                    duration: "6 minutos",
+                    description: "Entender o sistema de cifras e como ler diagramas de acordes.",
+                    content: "Cifra é um sistema simplificado de notação musical. Você aprenderá como ler diagramas de acordes e os acordes básicos mais comuns: C, G, D, A, E, F.",
+                    hasAudio: true
+                }
+            },
+            intermediario: {
+                4: {
+                    title: "Aula 4: Relativas - Maior e Menor",
+                    duration: "8 minutos",
+                    description: "Entender a relação entre escalas maiores e menores.",
+                    content: "Toda escala maior tem uma escala menor relativa. A escala maior soa alegre e brilhante, enquanto a menor soa triste e melancólica. Você aprenderá como identificar e usar essas escalas.",
+                    hasAudio: false
+                },
+                5: {
+                    title: "Aula 5: Progressões de Acordes",
+                    duration: "8 minutos",
+                    description: "Aprender as progressões de acordes mais comuns.",
+                    content: "Progressão de acordes é uma sequência de acordes tocados em ordem. As progressões I-IV-V e I-V-vi-IV são as mais comuns e aparecem em muitas músicas famosas.",
+                    hasAudio: false
+                },
+                6: {
+                    title: "Aula 6: Campo Harmônico Básico",
+                    duration: "7 minutos",
+                    description: "Entender o conceito de campo harmônico.",
+                    content: "Campo harmônico é o conjunto de acordes que combinam bem em uma tonalidade. O campo harmônico de Dó maior contém: C, Dm, Em, F, G, Am, Bdim.",
+                    hasAudio: false
+                },
+                7: {
+                    title: "Aula 7: Dedilhados Elaborados",
+                    duration: "9 minutos",
+                    description: "Aprender técnicas de dedilhado mais complexas.",
+                    content: "Dedilhado é quando você toca as cordas individualmente em vez de rasguear. Você aprenderá padrões como P-I-M-A e técnicas de fingerstyle.",
+                    hasAudio: false
+                },
+                8: {
+                    title: "Aula 8: Batidas Variadas",
+                    duration: "9 minutos",
+                    description: "Dominar diferentes padrões de batida.",
+                    content: "Nesta aula, você aprenderá batidas variadas para diferentes estilos musicais: samba, forró, sertanejo e muito mais.",
+                    hasAudio: false
+                },
+                9: {
+                    title: "Aula 9: Introdução a Solos",
+                    duration: "10 minutos",
+                    description: "Primeiros passos para tocar solos.",
+                    content: "Você aprenderá os conceitos básicos para começar a tocar solos simples usando escalas e técnicas de dedilhado.",
+                    hasAudio: false
+                }
+            },
+            avancado: {
+                10: {
+                    title: "Aula 10: Escalas",
+                    duration: "10 minutos",
+                    description: "Dominar escalas maiores, menores e pentatônicas.",
+                    content: "Escalas são sequências de notas em ordem ascendente ou descendente. Você aprenderá escalas maiores, menores naturais, menores harmônicas e pentatônicas.",
+                    hasAudio: false
+                },
+                11: {
+                    title: "Aula 11: Harmonia Avançada",
+                    duration: "9 minutos",
+                    description: "Conceitos avançados de harmonia e acordes.",
+                    content: "Você aprenderá sobre acordes com sétimas, nonas e outras extensões. Também aprenderá sobre substituições harmônicas e modulações.",
+                    hasAudio: false
+                },
+                12: {
+                    title: "Aula 12: Técnicas Especiais",
+                    duration: "10 minutos",
+                    description: "Técnicas avançadas como slap, tapping e harmônicos.",
+                    content: "Explore técnicas especiais que adicionam expressão ao seu toque: slap, tapping, harmônicos naturais e artificiais.",
+                    hasAudio: false
+                },
+                13: {
+                    title: "Aula 13: Improvisação",
+                    duration: "9 minutos",
+                    description: "Aprender a improvisar com confiança.",
+                    content: "Improvisação é a arte de criar música espontaneamente. Você aprenderá como usar escalas e acordes para improvisar em diferentes contextos.",
+                    hasAudio: false
+                },
+                14: {
+                    title: "Aula 14: Criação de Solos",
+                    duration: "8 minutos",
+                    description: "Criar solos originais e expressivos.",
+                    content: "Você aprenderá a estrutura de um bom solo e como combinar técnicas, escalas e ritmo para criar solos memoráveis.",
+                    hasAudio: false
+                },
+                15: {
+                    title: "Aula 15: Performance e Expressão",
+                    duration: "6 minutos",
+                    description: "Técnicas de performance e expressão musical.",
+                    content: "A última aula aborda como adicionar expressão ao seu toque, técnicas de performance e como se apresentar com confiança.",
+                    hasAudio: false
+                }
+            }
+        };
+
+        function openLesson(module, lessonNum) {
+            const lesson = lessons[module][lessonNum];
+            let content = `
+                <h2>${lesson.title}</h2>
+                <p><strong>Duração:</strong> ${lesson.duration}</p>
+                <p><strong>Descrição:</strong> ${lesson.description}</p>
+                <div class="lesson-detail">
+                    <h3>Conteúdo da Aula</h3>
+                    <p>${lesson.content}</p>
+                </div>
+            `;
+
+            if (lesson.hasAudio) {
+                content += `
+                    <div class="lesson-detail">
+                        <h3>🎙️ Áudio da Aula</h3>
+                        <p>Clique para ouvir o áudio da aula:</p>
+                        <audio controls class="audio-player">
+                            <source src="audio/modulo-basico.wav" type="audio/wav">
+                            Seu navegador não suporta o elemento de áudio.
+                        </audio>
+                        <p><small>✅ Áudio do Módulo Básico disponível!</small></p>
+                    </div>
+                `;
+            } else {
+                content += `
+                    <div class="lesson-detail">
+                        <h3>🎙️ Áudio da Aula</h3>
+                        <p><em>Áudio em breve...</em></p>
+                    </div>
+                `;
+            }
+
+            content += `
+                <div class="lesson-detail">
+                    <h3>📋 Roteiro Completo</h3>
+                    <p><a href="roteiros/roteiros-aulas.md" target="_blank" class="btn btn-secondary">📥 Baixar Roteiro Completo</a></p>
+                </div>
+            `;
+
+            document.getElementById('lessonContent').innerHTML = content;
+            document.getElementById('lessonModal').style.display = 'block';
+        }
+
+        function openModule(module) {
+            alert(`Módulo ${module.toUpperCase()} - Clique em qualquer aula para ver os detalhes!`);
+        }
+
+        function closeLessonModal() {
+            document.getElementById('lessonModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('lessonModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
